@@ -1,33 +1,37 @@
 # kldiv
 
-Two distributions can look close and still disagree where it matters. kldiv is KL(p || q) in nats.
+Kullback-Leibler divergence, `KL(p || q)`, in nats (natural log).
 
-Field: Mathematics.
+```python
+import kldiv
 
-## Run
-
+kldiv.kl([0.5, 0.5], [0.5, 0.5])  # 0.0
+kldiv.kl([0.9, 0.1], [0.5, 0.5])  # 0.3680642071684971
 ```
-python kldiv.py
-```
 
-## Output from this machine
+`python kldiv.py` prints:
 
 ```
 0.0
 0.3680642071684971
 ```
 
-## Test
+## What it does
+
+`sum(p_i * log(p_i / q_i))` over the bins where `p_i > 0`. A zero in `p` contributes nothing. A zero in `q` is rejected, because the ratio is undefined.
+
+Both vectors must be the same length, non-empty, and sum to 1 within `1e-8`. `p` may contain zeros. `q` must be strictly positive. Anything else raises `ValueError`.
+
+The test recomputes `0.9 * log(0.9/0.5) + 0.1 * log(0.1/0.5)` and compares.
+
+## Run the tests
 
 ```
 python -m unittest test_kldiv.py
 ```
 
-Those tests passed before this commit.
-
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+Nats, not bits. No Jensen-Shannon and no log-probability input. Both are unchecked in `ROADMAP.md`. Standard library only.
 
+MIT.
