@@ -16,5 +16,8 @@ class T(unittest.TestCase):
             m.kl([1.0, 0.0], [1.0, 0.0])
 
 
+    def test_js_same(self):
+        self.assertAlmostEqual(m.js_distance([0.5, 0.5], [0.5, 0.5]), 0.0)
+
 if __name__ == "__main__":
     unittest.main()

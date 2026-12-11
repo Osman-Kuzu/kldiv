@@ -35,3 +35,16 @@ python -m unittest test_kldiv.py
 Nats, not bits. No Jensen-Shannon and no log-probability input. Both are unchecked in `ROADMAP.md`. Standard library only.
 
 MIT.
+## Arguments
+
+```
+python kldiv.py 0.5,0.5 0.5,0.5
+```
+
+```
+0.0
+```
+
+The first argument is `p`, the second is `q`. No arguments still prints both examples above.
+
+`js_distance` is the square root of the Jensen-Shannon divergence in nats. Identical distributions score `0.0`.

@@ -8,7 +8,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 - [x] `python -m unittest test_kldiv.py` passes
 
 ## Later
-- [ ] Jensen-Shannon distance
+- [x] Jensen-Shannon distance
 - [ ] KL on log-probabilities
 
 ## Not in this repository
